@@ -1,0 +1,46 @@
+<Window x:Class="KeyFlowStudio.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DarkWindow}"
+        Title="KeyFlow Studio — Help"
+        Width="660"
+        Height="700"
+        MinWidth="460"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="24">
+        <Button x:Name="CloseButtonControl" DockPanel.Dock="Bottom" Content="Close" IsCancel="True" HorizontalAlignment="Right" MinWidth="100" Margin="0,14,0,0"/>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+            <TextBlock x:Name="TitleBlock" Text="How to use KeyFlow Studio" FontSize="25" FontWeight="Bold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="SubtitleBlock" Text="A quick guide to sheets, timing and settings." Foreground="{StaticResource Muted}" Margin="0,5,0,0"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock x:Name="Section1Title" Text="1. Create or manage a sheet" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section1Text" Text="Use the sheet list on the left to create, select, save or delete text sheets. The selected sheet name appears above the editor and the content goes in the large text box." TextWrapping="Wrap" Margin="0,6,0,15"/>
+
+                <TextBlock x:Name="Section2Title" Text="2. What does | mean?" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section2Text" Text="The pipe character | presses Enter instead of typing the symbol itself. Add it after each message you want to submit. Ordinary line breaks are ignored, so you can arrange messages on separate lines for readability." TextWrapping="Wrap" Margin="0,6,0,10"/>
+                <Border Background="{StaticResource Surface}" CornerRadius="8" Padding="14">
+                    <TextBlock FontFamily="Consolas" TextWrapping="Wrap" Text="Hello!&#x0a;|&#x0a;This is a test.&#x0a;|&#x0a;Goodbye!&#x0a;|"/>
+                </Border>
+                <TextBlock x:Name="Section2Hint" Text="Without a final |, the last text is typed but not submitted." TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,7,0,16"/>
+
+                <TextBlock x:Name="Section3Title" Text="3. Load and save sheets" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section3Text" Text="Use Save to store the current sheet in the integrated Sheets folder. Click a sheet in the left list to load it automatically. Import and Export let you open or save .txt files at other locations." TextWrapping="Wrap" Margin="0,6,0,15"/>
+
+                <TextBlock x:Name="Section4Title" Text="4. Timing and typing speed" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section4Text" Text="Delay between messages is the wait after Enter when another message follows. Delay after full sheet is used before a repeated run starts again. Typing speed controls the delay between characters in milliseconds." TextWrapping="Wrap" Margin="0,6,0,15"/>
+
+                <TextBlock x:Name="Section5Title" Text="5. Start, stop and hotkeys" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section5Text" Text="Click Start or use the configured start hotkey, then focus the target text field during the configured start countdown. Click Stop or use the stop hotkey to cancel. Hotkeys and the start delay can be changed in Settings. Click a hotkey field and press your shortcut. Compact hides the editor and sheet list; Always on top keeps the window visible." TextWrapping="Wrap" Margin="0,6,0,15"/>
+
+                <TextBlock x:Name="Section6Title" Text="6. AutoClick, repeat and cooldown bar" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section6Text" Text="AutoClick clicks the current mouse position a few seconds after Enter. Repeat runs the sheet for the number of total runs configured in Settings (0 = unlimited). With Repeat disabled, the sheet runs once. The cooldown progress bar shows how much time is left during countdowns." TextWrapping="Wrap" Margin="0,6,0,15"/>
+
+                <TextBlock x:Name="Section7Title" Text="7. Settings and autosave" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock x:Name="Section7Text" Text="The Settings window lets you change the language, start/stop hotkeys and startup behavior. Your settings are saved automatically and loaded again the next time you open the app." TextWrapping="Wrap" Margin="0,6,0,12"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

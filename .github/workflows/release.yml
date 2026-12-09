@@ -1,0 +1,46 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish standalone Windows executable
+        run: dotnet publish KeyFlowStudio/KeyFlowStudio.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false -o publish
+      - name: Verify executable and calculate checksum
+        shell: pwsh
+        run: |
+          if (!(Test-Path publish/KeyFlowStudio.exe)) { throw 'Executable missing' }
+          $hash = (Get-FileHash publish/KeyFlowStudio.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  KeyFlowStudio.exe" | Set-Content publish/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyFlowStudio-windows-x64
+          path: |
+            publish/KeyFlowStudio.exe
+            publish/SHA256.txt
+            LICENSE.txt
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: KeyFlowStudio-windows-x64
+          path: release
+      - name: Create draft release for manual testing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create '${{ github.ref_name }}' release/KeyFlowStudio.exe release/SHA256.txt release/LICENSE.txt --repo '${{ github.repository }}' --verify-tag --draft --generate-notes

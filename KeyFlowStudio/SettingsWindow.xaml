@@ -1,0 +1,21 @@
+<Window x:Class="KeyFlowStudio.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource DarkWindow}" Title="Settings" Width="370" Height="465" MinWidth="320" MinHeight="300" WindowStartupLocation="CenterOwner">
+<Window.Resources>
+<Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="MinHeight" Value="28"/><Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12"/></Style>
+<Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}"><Setter Property="Padding" Value="0,0,0,3"/><Setter Property="FontSize" Value="12"/></Style>
+<Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="Padding" Value="6,4"/><Setter Property="FontSize" Value="13"/></Style>
+<Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}"><Setter Property="FontSize" Value="12"/></Style>
+<Style TargetType="RadioButton"><Setter Property="Foreground" Value="#EDF2FA"/><Setter Property="FontSize" Value="12"/></Style>
+</Window.Resources>
+<Grid Margin="10" TextElement.FontSize="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<StackPanel><TextBlock x:Name="TitleBlock" FontSize="19" FontWeight="Bold"/><TextBlock x:Name="SubtitleBlock" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/></StackPanel>
+<ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,6"><StackPanel>
+<Label x:Name="LanguageLabel"/><StackPanel Orientation="Horizontal"><RadioButton x:Name="EnglishRadio" Content="English" Foreground="#EDF2FA" Checked="AnyControl_Changed"/><RadioButton x:Name="GermanRadio" Content="Deutsch" Foreground="#EDF2FA" Margin="20,0,0,0" Checked="AnyControl_Changed"/></StackPanel>
+<Label x:Name="StartHotkeyLabel" Margin="0,7,0,0"/><TextBox x:Name="StartKey" IsReadOnly="True" PreviewKeyDown="CaptureKey"/>
+<Label x:Name="StopHotkeyLabel" Margin="0,7,0,0"/><TextBox x:Name="StopKey" IsReadOnly="True" PreviewKeyDown="CaptureKey"/>
+<TextBlock x:Name="KeyHint" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+<Label x:Name="DelayLabel" Margin="0,7,0,0"/><TextBox x:Name="DelayInput" TextChanged="AnyControl_Changed"/>
+<Label x:Name="RepeatCountLabel" Margin="0,7,0,0"/><TextBox x:Name="RepeatCountInput" TextChanged="AnyControl_Changed"/>
+<TextBlock x:Name="RepeatCountHint" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+<CheckBox x:Name="TopCheck" Margin="0,7,0,0" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/><CheckBox x:Name="StartMinimizedCheck" Margin="0,5,0,0" Checked="AnyControl_Changed" Unchecked="AnyControl_Changed"/>
+<TextBlock x:Name="WarningText" Foreground="#FFB48A" TextWrapping="Wrap" Margin="0,5,0,0"/>
+</StackPanel></ScrollViewer><Button x:Name="CloseButtonControl" Grid.Row="2" HorizontalAlignment="Right" MinWidth="100" Click="Close_Click"/></Grid></Window>

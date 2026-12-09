@@ -1,0 +1,178 @@
+<Window x:Class="KeyFlowStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DarkWindow}"
+        Title="KeyFlow Studio"
+        Width="900"
+        Height="700"
+        MinWidth="780"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing"
+        SourceInitialized="Window_SourceInitialized">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Padding" Value="9,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="Padding" Value="0,0,0,3"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Padding" Value="6,3"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel LastChildFill="False" x:Name="HeaderPanel" Margin="0,0,0,6">
+            <StackPanel x:Name="BrandPanel" Orientation="Horizontal" DockPanel.Dock="Left">
+                <Border Background="#FFFFFF" CornerRadius="10" Padding="4" Margin="0,0,8,0">
+                    <Image Source="Images/DSLogo.png" Width="30" Height="30" Stretch="Uniform"/>
+                </Border>
+                <StackPanel>
+                    <TextBlock x:Name="AppTitleText" Text="KeyFlow Studio" FontSize="19" FontWeight="Bold"/>
+                    <TextBlock x:Name="AppSubtitleText" MaxWidth="220" FontSize="11" TextTrimming="CharacterEllipsis" Text="Create, manage and run your typing sheets." Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                <Button x:Name="CompactButton" Content="Compact" Click="CompactButton_Click" Margin="0,0,6,0"/>
+                <Button x:Name="SettingsButton" Content="⚙ Settings" Click="SettingsButton_Click" Margin="0,0,8,0"/>
+                <Button x:Name="InfoButton" Content="?  Info &amp; Help" Click="InfoButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="175"/>
+                <ColumnDefinition x:Name="GapColumn" Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="Sidebar" Background="{StaticResource Surface}" CornerRadius="8" Padding="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel>
+                        <Button x:Name="RefreshSheetsButton" Content="Refresh" DockPanel.Dock="Right" Padding="6,3" MinHeight="25" Click="RefreshSheetsButton_Click"/>
+                        <TextBlock x:Name="SheetsTitleText" Text="Sheets" FontSize="14" FontWeight="SemiBold" DockPanel.Dock="Bottom" Height="25"/>
+                    </DockPanel>
+
+                    <ListBox x:Name="SheetsList" Grid.Row="1" Margin="0,6,0,6" SelectionChanged="SheetsList_SelectionChanged" DisplayMemberPath="DisplayName"/>
+
+                    <StackPanel Grid.Row="2">
+                        <Button x:Name="NewSheetButton" Content="New" Click="NewSheetButton_Click"/>
+                        <Button x:Name="DeleteSheetButton" Content="Delete" Click="DeleteSheetButton_Click" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="EditorRow" Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border x:Name="EditorPanel" Background="{StaticResource Surface}" CornerRadius="8" Padding="8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label x:Name="SheetNameLabel" Content="Sheet name" Target="{Binding ElementName=SheetNameInput}"/>
+                        <TextBox Grid.Row="1" x:Name="SheetNameInput" TextChanged="InputChanged" Margin="0,0,0,5"/>
+                        <Label Grid.Row="2" x:Name="SheetContentLabel" Content="Sheet content" Target="{Binding ElementName=MusicSheetInput}"/>
+                        <TextBox Grid.Row="3" x:Name="MusicSheetInput" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Visible" MinHeight="0" VerticalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Top" FontFamily="Consolas" TextChanged="InputChanged"/>
+                        <TextBlock Grid.Row="4" x:Name="SheetHintText" Text="Use | to press Enter. Line breaks are ignored for readability." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0" FontSize="11"/>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="TimingPanel" Grid.Row="1" Background="{StaticResource Surface}" CornerRadius="12" Padding="8" Margin="0,6,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="TimingTitleText" Text="Timing &amp; options" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <Label x:Name="DelayMessagesLabel"/>
+                                <TextBox x:Name="CooldownPerMessage" TextChanged="InputChanged" Text="60"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label x:Name="DelaySheetLabel"/>
+                                <TextBox x:Name="CooldownAfterRun" TextChanged="InputChanged" Text="120"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <Label x:Name="TypingSpeedLabel"/>
+                                <TextBox x:Name="TypingSpeedInput" TextChanged="InputChanged" Text="300"/>
+                            </StackPanel>
+                        </Grid>
+                        <WrapPanel Margin="0,6,0,0">
+                            <CheckBox x:Name="AutoClickEnabled" Margin="0,0,12,0" Checked="InputChanged" Unchecked="InputChanged"/>
+                            <CheckBox x:Name="RepeatEnabled" IsChecked="True" Checked="InputChanged" Unchecked="InputChanged"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="2" Background="{StaticResource Surface}" CornerRadius="12" Padding="8" Margin="0,6,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock x:Name="CooldownProgressText" DockPanel.Dock="Right" Text="0%" Foreground="{StaticResource Muted}" FontSize="12"/>
+                            <TextBlock x:Name="CooldownTitleText" Text="Cooldown progress" FontSize="12" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <ProgressBar Grid.Row="1" x:Name="CooldownProgressBar" Minimum="0" Maximum="100" Height="10" Value="0"/>
+                    </Grid>
+                </Border>
+
+                <WrapPanel Grid.Row="3" Margin="0,6,0,0">
+                    <Button x:Name="PlayButton" Content="Start" Background="#2563B5" Click="PlayButton_Click" MinWidth="62" Margin="0,0,5,3"/>
+                    <Button x:Name="StopButton" Content="Stop" Background="#923C50" Click="StopButton_Click" IsEnabled="False" MinWidth="62" Margin="0,0,5,3"/>
+                    <StackPanel x:Name="ManagedButtons" Orientation="Horizontal">
+                        <Button x:Name="SaveButton" Content="Save sheet" Click="SaveButton_Click" Margin="0,0,5,3"/>
+                    </StackPanel>
+                    <StackPanel x:Name="BrowsePanel" Orientation="Horizontal">
+                        <Button x:Name="BrowseLoadButton" Content="Import Sheet" Click="BrowseLoadButton_Click" Margin="0,0,5,3"/>
+                        <Button x:Name="BrowseSaveButton" Content="Export Sheet" Click="BrowseSaveButton_Click" Margin="0,0,0,3"/>
+                    </StackPanel>
+                </WrapPanel>
+                <Border Grid.Row="4" Background="{StaticResource Surface}" CornerRadius="7" Padding="7,5" Margin="0,6,0,0">
+                    <TextBlock x:Name="StatusText" Text="Ready to start." TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="32" FontSize="12" Foreground="{StaticResource Muted}"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
